@@ -233,7 +233,12 @@ $('more').addEventListener('click',()=>{S.n+=30;list()});$('reset').addEventList
 const rs=[...RK.map(k=>[RG[k][0],RG[k][1]])].filter(x=>x[0]!='경기').sort((a,b)=>b[1].localeCompare(a[1]));
 $('fresh').innerHTML=`<span class="on"><i></i>${m[0]} 갱신</span><span>다음 갱신 ${ns}</span><span>매월 22일 정기 갱신</span><a href="#open">지역별 기준일</a>`;
 $('fresh').insertAdjacentHTML('afterend',`<p class="news"><b>최근 갱신</b> ${E(li.dataset.s||li.textContent.replace(m[0],'').trim().split(/(?<=\.)\s/)[0])} <a href="#log">갱신 기록 보기</a></p>`)}
-const top0=()=>{history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0})};$('tt').addEventListener('click',top0);$('home').addEventListener('click',e=>{e.preventDefault();top0()});addEventListener('scroll',()=>{$('tt').hidden=scrollY<500},{passive:true});
+/*BACKNAV*/let hold=0,byBtn=false;const isIn=()=>history.state==='in',up=()=>{hold=Date.now()+400;scrollTo({top:0,behavior:'instant'})};
+const arm=()=>{if(isIn()||scrollY<200||Date.now()<hold)return;try{history.replaceState(null,'',location.pathname+location.search);history.scrollRestoration='manual';history.pushState('in','');history.scrollRestoration='auto'}catch(e){}};
+addEventListener('scroll',arm,{passive:true});
+addEventListener('popstate',()=>{if(isIn()||location.hash.length>1)return;const b=byBtn;byBtn=false;if(!b&&scrollY<60){history.back();return}up()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.id=='home'||e.ctrlKey||e.metaKey||e.shiftKey)return;const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();if(el.id=='top')return top0();el.scrollIntoView()});
+const top0=()=>{if(isIn()){byBtn=true;history.back()}else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}up()}};$('tt').addEventListener('click',top0);$('home').addEventListener('click',e=>{e.preventDefault();top0()});addEventListener('scroll',()=>{$('tt').hidden=scrollY<500},{passive:true});
 const favs=()=>{const l=D.filter(r=>fav[r.id]);$('fav').hidden=!l.length;$('fav').innerHTML='<b>관심 조합</b>'+l.map(r=>`<button type="button" data-id="${r.id}">★ ${E(r.n)}</button>`).join('')};favs();
 $('fav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.id)});
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;const id=b.dataset.fav;if(fav[id])delete fav[id];else fav[id]=1;try{localStorage.setItem('jj-fav',JSON.stringify(fav))}catch{}open=id;list();favs();$('r-'+id)?.querySelector('.fv')?.focus()});
