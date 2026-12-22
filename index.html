@@ -38,9 +38,9 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--pri);outline-offset
 <header class="w soft hero">
 <h1>전국 지역주택조합 현황</h1>
 <p class="s" id="sub" style="font-size:16px"></p>
+<div class="find"><input id="hq" type="search" placeholder="동네나 조합 이름 (예: 사당동, 구포동)" aria-label="동네나 조합 이름" autocomplete="off"><div id="sug" hidden></div></div>
 <div class="fresh" id="fresh"></div>
 <div class="kp" id="kp"></div><p class="kpn">수록 9개 시·도 합계. 빗금 지역은 빠져 있어 전국 합계가 아님. 광주는 북구·서구만. 진행 중은 단계가 확인되고 준공·해산으로 적히지 않은 곳(단계 자료 없는 <span data-n="z"></span>곳, 경기 착공 후 5년 지난 <span data-n="g5"></span>곳 제외). 서울시 자료 비고에 파산·사업중단·추진불가·인가취소로 적힌 <span data-n="h4"></span>곳 포함.</p>
-<div class="find"><input id="hq" type="search" placeholder="동네나 조합 이름 (예: 사당동, 구포동)" aria-label="동네나 조합 이름" autocomplete="off"><div id="sug" hidden></div></div>
 </header>
 <section class="w" id="mapsec"><div class="two"><div class="card"><div class="mh"><div class="seg" id="seg"><button type="button" data-c="n" aria-pressed="true">전국</button><button type="button" data-c="s" aria-pressed="false">서울 구별</button><button type="button" data-c="i" aria-pressed="false">인천 구별</button></div><div class="lg" id="lg"></div></div><svg id="map" role="group" aria-label="지역별 진행 중인 지역주택조합 수"></svg></div>
 <div class="card" id="side" aria-live="polite"></div></div>
@@ -106,7 +106,7 @@ summary{list-style:none;cursor:pointer;border-radius:14px;display:grid;grid-temp
 <li>서울 자료의 모집신고일에 법 시행 전 모집 시작과 뒤의 모집신고 날짜가 함께 적힌 1곳은 원자료대로 보이고 기간은 계산하지 않았습니다. 개인에 관한 내용이 든 비고 1건은 옮기지 않았습니다.</li>
 <li>날짜 순서가 앞뒤로 바뀐 곳도 원자료대로 두었습니다.</li>
 <li>개별 조합에 대한 평가나 가입 권유가 아닙니다. 최신 내용은 관할 구청에서 확인해야 합니다.</li><li>지도 경계: 통계청 SGIS 행정동 경계(공공누리 제1유형), <a href="https://github.com/vuski/admdongkor">vuski/admdongkor</a>(CC BY 4.0)를 시·도와 자치구 단위로 합쳐 단순화했습니다. 전국 지도에서 일부 섬은 생략했고 제주는 네모 칸 안에 옮겨 그렸습니다. 인천 옹진군은 진행 중인 조합이 없고 지도에서 생략했습니다.</li></ul>
-<h3 style="margin:26px 0 8px" id="log">갱신 기록</h3><ul class="s" id="logl" style="padding-left:18px;margin:0;max-width:60em"><li>'26.12.22 표시 기준 정비. 자료 비고에 파산·사업중단 등이 적힌 곳을 목록에 표시. 소유권 15% 요건은 적용 대상 조합에만 표시. 단계나 준공 자료가 없는 곳은 '자료 없음'으로 구분. 경기의 착공 후 5년 기준을 갱신일에 맞춤.</li><li>'26.12.22 대구 21곳 추가(대구시 '26.12.21 공개 자료). 인천('26.11 말 기준), 서울('26.09 말 기준), 공공데이터포털·경기데이터드림 7곳은 새 자료 없음 확인.</li><li>'26.12.22 전국판으로 확대. 부산 120곳, 경기 91곳, 광주 북구·서구 35곳, 충남 20곳, 강원 13곳, 제주시 10곳 추가. 관심 조합 담기, 지역별 현황 표 추가.</li><li>'26.12.22 서울·인천 시험판 공개. 착공 15곳 건설사와 세대수 추가.</li></ul></section>
+<h3 style="margin:26px 0 8px" id="log">갱신 기록</h3><ul class="s" id="logl" style="padding-left:18px;margin:0;max-width:60em"><li data-s="대구 21곳 추가, 표시 기준 정비.">'26.12.22 표시 기준 정비. 자료 비고에 파산·사업중단 등이 적힌 곳을 목록에 표시. 소유권 15% 요건은 적용 대상 조합에만 표시. 단계나 준공 자료가 없는 곳은 '자료 없음'으로 구분. 경기의 착공 후 5년 기준을 갱신일에 맞춤.</li><li>'26.12.22 대구 21곳 추가(대구시 '26.12.21 공개 자료). 인천('26.11 말 기준), 서울('26.09 말 기준), 공공데이터포털·경기데이터드림 7곳은 새 자료 없음 확인.</li><li>'26.12.22 전국판으로 확대. 부산 120곳, 경기 91곳, 광주 북구·서구 35곳, 충남 20곳, 강원 13곳, 제주시 10곳 추가. 관심 조합 담기, 지역별 현황 표 추가.</li><li>'26.12.22 서울·인천 시험판 공개. 착공 15곳 건설사와 세대수 추가.</li></ul></section>
 <button type="button" id="tt" aria-label="맨 위로" hidden>맨 위로</button>
 <footer class="w ft"><b>지주택 현황판</b><span>지자체 공개자료를 옮겨 한 양식으로 정리. 개별 조합에 대한 평가나 가입 권유가 아님.</span><span>사실과 다른 내용의 정정 요청은 네이버 블로그 「디벨로퍼의 시선」의 <a href="https://blog.naver.com/rohan-note/224526255604">현황판 대표글</a> 댓글로.</span><span>방문 수는 쿠키 없이 접속 횟수만 집계.</span></footer>
 
@@ -127,7 +127,7 @@ section.w{padding-block:clamp(32px,4.5vw,52px)}
 .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:24px;border-top:1px solid rgba(255,255,255,.28)}@media(max-width:700px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kp div{background:none;border-radius:0;padding:16px 16px 14px 0;border-bottom:1px solid rgba(255,255,255,.28)}.kp b{display:block;font-size:clamp(28px,3.6vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums}.kp span{font-size:14px;color:rgba(255,255,255,.75)}
 .kpn{font-size:13px;color:rgba(255,255,255,.6);margin-top:8px}
-.find{margin:22px 0 0;max-width:640px}.find input{border:0;border-radius:3px;height:52px;background:#fff;color:#10141b;font-size:16px}.find input::placeholder{color:#7a8392}#sug{border-radius:3px;color:var(--ink)}
+.find{margin:16px 0 18px;max-width:640px}.find input{border:0;border-radius:3px;height:52px;background:#fff;color:#10141b;font-size:16px}.find input::placeholder{color:#7a8392}#sug{border-radius:3px;color:var(--ink)}.hero #sug .s{color:var(--sub)}
 #mapsec{padding-block:28px 8px}.two{gap:16px}
 button,input,select{border-radius:3px}.card{border-radius:0;border:1px solid var(--line)}
 #num .card{background:var(--card);border-top:2px solid var(--ink)}#side{border-top:2px solid var(--ink)}
@@ -232,7 +232,7 @@ $('more').addEventListener('click',()=>{S.n+=30;list()});$('reset').addEventList
 {const li=$('logl').querySelector('li'),m=/'(\d\d)\.(\d\d)\.(\d\d)/.exec(li.textContent),y=2000+ +m[1],mo=+m[2],nx=new Date(Date.UTC(mo==12?y+1:y,mo%12,22)),p=n=>String(n).padStart(2,'0'),ns=`'${String(nx.getUTCFullYear()).slice(2)}.${p(nx.getUTCMonth()+1)}.22`;
 const rs=[...RK.map(k=>[RG[k][0],RG[k][1]])].filter(x=>x[0]!='경기').sort((a,b)=>b[1].localeCompare(a[1]));
 $('fresh').innerHTML=`<span class="on"><i></i>${m[0]} 갱신</span><span>다음 갱신 ${ns}</span><span>매월 22일 정기 갱신</span><a href="#open">지역별 기준일</a>`;
-$('fresh').insertAdjacentHTML('afterend',`<p class="news"><b>최근 갱신</b> ${E(li.textContent.replace(m[0],'').trim())} <a href="#log">갱신 기록 보기</a></p>`)}
+$('fresh').insertAdjacentHTML('afterend',`<p class="news"><b>최근 갱신</b> ${E(li.dataset.s||li.textContent.replace(m[0],'').trim().split(/(?<=\.)\s/)[0])} <a href="#log">갱신 기록 보기</a></p>`)}
 const top0=()=>{history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0})};$('tt').addEventListener('click',top0);$('home').addEventListener('click',e=>{e.preventDefault();top0()});addEventListener('scroll',()=>{$('tt').hidden=scrollY<500},{passive:true});
 const favs=()=>{const l=D.filter(r=>fav[r.id]);$('fav').hidden=!l.length;$('fav').innerHTML='<b>관심 조합</b>'+l.map(r=>`<button type="button" data-id="${r.id}">★ ${E(r.n)}</button>`).join('')};favs();
 $('fav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.id)});
